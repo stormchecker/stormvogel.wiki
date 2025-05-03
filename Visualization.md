@@ -4,8 +4,6 @@ The visualization part of Stormvogel generates a html file which is then display
 Debugging can be difficult because we are working in Jupyter notebook and in both Python and Javascript which need to communicate. Sometimes overly eager browser security policies also can also get in the way. IPython and Jupyter notebooks can also be flaky in general: I have had multiple problems where my solution would work only 50-70% of the times for unknown reasons. I will provide tips for debugging when applicable.
 
 ## Python
-
-
 ### show.py
 Contians a method show() that displays a stormvogel model as a directed graph. show() creates a Visualization object, and calls Visualization.show().
 The most important argument is show_editor. If this is enabled, not only the model will be displayed, but also a GUI next to it where the user can control how the model looks (LayoutEditor). In this case, show wraps the visualization and the editor in a Horizontal box (HBox). Show returns the Visualization object.
@@ -29,9 +27,14 @@ Displays an interactive layout editor with a GUI. What this layout editor should
 ### DictEditor (dict_editor.py)
 Provided with a nested dictionary of values, and a schema with the same structure, display a GUI editor for this dictionary using IPython widgets.
 
+### Communication Server (communication_server.py)
+Communicating from Python to Javascript is easy; it suffices to generate a piece of Javascript code and call IPython.Javascript(...). Communicating from Javascript to Python is annoying. You can essentially see the Javascript part in the user's browser as a front end and the python kernel as a backend. They communicate through a server that is hosted on the pc that is running the kernel. The communication server provides an abstraction to make communicating back easier, see methods add_event and result.
+
+Futhermore, it is important to know that multiple visualizations in the same notebook share the same server, while visualizations in separate notebooks use separate python processes, and therefore they have to use different servers. This also means that they need different ports.
+
 ## Javascript/HTML
 **Debugging/editing:** If you want to edit anything that is only related to Javascript, I would recommend just generating a visualization, using Visualziation.export('html', 'model'), and then opening model.html in a separate folder using your browser. Then you can edit the Javascript here directly and see if it works before bringing it into html_generation.py, which can be really annoying due to caching. (You could be seeing an old version that doesn't have your changes yet in Jupyter notebooks.)
 
 The main library which is used for plotting the graph is called [vis.js](https://visjs.org/). In order to enable exporting the network to svg/pdf, we also have a library called [svgcanvas](https://github.com/zenozeng/svgcanvas/tree/v2.6.0). If you use the standard version of vis.js, exporting to svg does not work properly (the borders of nodes do not display). In order to fix this, I patched the vis.js version that is used in stormvogel. If you want to find the places where it was patched, use ctrl+f "SVG-PATCH".
 
-
+Please don't judge my hacky solutions too much, thank you.

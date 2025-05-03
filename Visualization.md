@@ -22,6 +22,7 @@ Responsible for storing the current layout of the network and saving/loading the
 
 ### LayoutEditor (layout_editor.py)
 Displays an interactive layout editor with a GUI. What this layout editor should look is specified in layout.schema. Under the hood, it uses DictEditor.
+
 **Debugging:** print and log statements that are triggered by user input in the GUI are (ususally) hidden. To overcome this, use debug_output; capture your print/log statements with debug_output, and then display debug_output somewhere in your notebook.
 
 ### DictEditor (dict_editor.py)

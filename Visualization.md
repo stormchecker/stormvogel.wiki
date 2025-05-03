@@ -1,5 +1,5 @@
 # Visualization
-The visualization part of Stormvogel generates a html file which is then displayed in the notebook and rendered in the browser. Here is an outline of the main modules and how they are related. In order to understand the code, it might be useful to read up on IPython widgets first, as they are used extensively. The most important thing to understand is that widgets can **capture** output. This means that the output in the block is not shown in the notebook, but saved in the capturing widget. If you want to see the output, the widget that is capturing needs to be displayed.
+The visualization part of Stormvogel generates a html file which is then displayed in the notebook and rendered in the browser. Here is an outline of the main modules and how they are related. In order to understand the code, it might be useful to read up on IPython widgets first, as they are used extensively. The most important thing to understand is that widgets can *capture* output. This means that the output in the block is not shown in the notebook, but saved in the capturing widget. If you want to see the output, the widget that is capturing needs to be displayed.
 
 ## Python
 ### Note on debugging
@@ -10,7 +10,7 @@ Contians a method show() that displays a stormvogel model as a directed graph. s
 The most important argument is show_editor. If this is enabled, not only the model will be displayed, but also a GUI next to it where the user can control how the model looks (LayoutEditor). In this case, show wraps the visualization and the editor in a Horizontal box (HBox). Show returns the Visualization object.
 
 ### Displayable (displayable.py)
-Any class with a show() method is a subclass from Displayable. A Displayable has an output widget. All things that the object displays should be **captured** by this output widget. If do_display is enabled, then the object shows its output, otherwise it doesn't and some other object should manage this. An example of this can be found in show() in show.py: do_display is disabled in the call to Visualziation. If the edtior is enabled, it is wrapped in a box which is then displayed.
+Any class with a show() method is a subclass from Displayable. A Displayable has an output widget. All things that the object displays should be *captured* by this output widget. If do_display is enabled, then the object shows its output, otherwise it doesn't and some other object should manage this. An example of this can be found in show() in show.py: do_display is disabled in the call to Visualziation. If the edtior is enabled, it is wrapped in a box which is then displayed.
 
 ### Visualization (visualization.py)
 The Visualization object 'reads' the provided model and displays the graph using a Network object. It also uses a layout object for knowing what the graph should look like. It also exposes some methods to the user for highlighting states/actions in the graph, and exporting the visualization in different formats (e.g. svg).

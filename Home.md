@@ -1,1 +1,1 @@
-Welcome to the stormvogel wiki!
+Welcome to the stormvogel wiki! See the pages in the sidebar.
